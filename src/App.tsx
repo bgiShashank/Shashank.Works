@@ -155,19 +155,21 @@ const portfolioData = {
       videoCategories: [
         // Titles verified via YouTube oEmbed; layout verified via /shorts/ pages
         {
-          name: 'Gaming edits',
-          isShort: false,
-          ids: [
-            'CB6zy9vwPyA', // Gaming intro edit 1
-            '0z_jLF1iais', // High impact gaming edit 1
-          ],
-        },
-        {
           name: 'Advance level edit',
           isShort: false,
           ids: [
             '5Snos7GGpUA', // Advance level edit
             'i6zi_wPFv4k', // SaaS Promo Edit
+            'cUnxkByMd6U', // Advance level edit 2
+            'Cy_2i_7IQDI', // Advance level edit 3
+          ],
+        },
+        {
+          name: 'Gaming edits',
+          isShort: false,
+          ids: [
+            'CB6zy9vwPyA', // Gaming intro edit 1
+            '0z_jLF1iais', // High impact gaming edit 1
           ],
         },
         {
