@@ -18,6 +18,11 @@ const NAV_ITEMS = [
   { href: '#contact', label: 'Contact' },
 ] as const;
 
+/** Anchor id for a video-category block, derived from its title so the dock's
+ *  Projects menu can jump straight to it. */
+const categoryAnchorId = (name: string) =>
+  `category-${name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`;
+
 // The site's motif: the classic bat emblem (scalloped wings, twin ears) as a
 // single path. The viewBox is cropped tight to the path with even padding, and
 // the path keeps the source's own vertical offset, so the mark above the name
@@ -903,6 +908,47 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // ---------- Projects dropdown in the dock (video categories) ----------
+  const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
+  const categoryNavRef = useRef<HTMLDivElement | null>(null);
+
+  // Close the menu on an outside click or Escape, like any other dropdown.
+  useEffect(() => {
+    if (!categoryMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (categoryNavRef.current && !categoryNavRef.current.contains(e.target as Node)) {
+        setCategoryMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCategoryMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [categoryMenuOpen]);
+
+  /** Jump to one video category, switching to the Editor profile first when the
+   *  visitor is on the Web Developer side (those blocks are not mounted there). */
+  const jumpToCategory = useCallback((name: string) => {
+    const id = categoryAnchorId(name);
+    setCategoryMenuOpen(false);
+    const scroll = () => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (currentPortfolio !== 'video') {
+      setIsWeb(false);
+      setCurrentPortfolio('video');
+      // Let the profile swap render before measuring the target block.
+      window.setTimeout(scroll, 360);
+    } else {
+      requestAnimationFrame(scroll);
+    }
+  }, [currentPortfolio]);
+
   // Track the in-view section and scroll progress for the sticky nav. Scroll
   // and resize are throttled to one update per animation frame.
   useEffect(() => {
@@ -989,19 +1035,88 @@ export default function App() {
       <CustomCursor />
       <ClickBubbles />
       <nav className="dock" aria-label="Main">
-        {NAV_ITEMS.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className={`dock-item${activeSection === item.href ? ' is-active' : ''}`}
-            aria-current={activeSection === item.href ? 'page' : undefined}
-            aria-label={item.label}
-            onClick={(e) => handleNavClick(e, item.href)}
-          >
-            <span className="dock-dot" aria-hidden="true" />
-            <span className="dock-label">{item.label}</span>
-          </a>
-        ))}
+        {NAV_ITEMS.map((item) =>
+          item.href === '#projects' ? (
+            // Projects doubles as a dropdown: every video category opens right
+            // here in the dock, so one tap lands on that category's videos.
+            <div className="dock-category" key={item.href} ref={categoryNavRef}>
+              <a
+                href={item.href}
+                className={`dock-item${activeSection === item.href ? ' is-active' : ''}`}
+                aria-current={activeSection === item.href ? 'page' : undefined}
+                aria-haspopup="true"
+                aria-expanded={categoryMenuOpen}
+                onClick={(e) => {
+                  e.preventDefault();
+                  // Only jump to the Projects heading when the visitor is not
+                  // already inside that section — otherwise opening the menu
+                  // from a category would yank them back to the top.
+                  const projectsEl = document.getElementById('projects');
+                  const marker = window.innerHeight * 0.4;
+                  const insideProjects = projectsEl
+                    ? projectsEl.getBoundingClientRect().top <= marker &&
+                      projectsEl.getBoundingClientRect().bottom >= marker
+                    : false;
+                  if (!categoryMenuOpen && !insideProjects) {
+                    projectsEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                  setCategoryMenuOpen((open) => !open);
+                }}
+              >
+                <span className="dock-dot" aria-hidden="true" />
+                <span className="dock-label">{item.label}</span>
+                <svg
+                  className={`dock-caret${categoryMenuOpen ? ' is-open' : ''}`}
+                  viewBox="0 0 12 8"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M1.4 1.7 6 6.3l4.6-4.6"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+
+              {categoryMenuOpen && (
+                <div className="dock-menu" role="menu" aria-label="Video categories">
+                  <p className="dock-menu-title">Jump to a category</p>
+                  <ul className="dock-menu-list">
+                    {portfolioData.video.work.videoCategories.map((cat) => (
+                      <li key={cat.name}>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          className="dock-menu-item"
+                          onClick={() => jumpToCategory(cat.name)}
+                        >
+                          <span className="dock-menu-dot" aria-hidden="true" />
+                          <span className="dock-menu-text">{cat.name}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          ) : (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`dock-item${activeSection === item.href ? ' is-active' : ''}`}
+              aria-current={activeSection === item.href ? 'page' : undefined}
+              aria-label={item.label}
+              onClick={(e) => handleNavClick(e, item.href)}
+            >
+              <span className="dock-dot" aria-hidden="true" />
+              <span className="dock-label">{item.label}</span>
+            </a>
+          ),
+        )}
         <span
           className="dock-progress"
           aria-hidden="true"
@@ -1343,7 +1458,7 @@ export default function App() {
                     </button>
                   </div>
                   {portfolioData.video.work.videoCategories.map((cat) => (
-                    <div key={cat.name} className="video-category">
+                    <div key={cat.name} className="video-category" id={categoryAnchorId(cat.name)}>
                       <h4 className="video-category-title">{cat.name}</h4>
                       {cat.isShort ? (
                         <ScrollRow
