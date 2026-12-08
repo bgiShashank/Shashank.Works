@@ -5,9 +5,9 @@
       <stop offset="60%" stop-color="#0b0b0f" />
       <stop offset="100%" stop-color="#07070a" />
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
-      <stop offset="0%" stop-color="#f0c65a" stop-opacity="0.22" />
-      <stop offset="55%" stop-color="#f0c65a" stop-opacity="0.05" />
+    <radialGradient id="glow" cx="50%" cy="34%" r="62%">
+      <stop offset="0%" stop-color="#f0c65a" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#f0c65a" stop-opacity="0.06" />
       <stop offset="100%" stop-color="#f0c65a" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="186" y2="84">
@@ -21,16 +21,16 @@
   <rect width="1200" height="630" fill="url(#glow)" />
 
   <!-- Bat emblem -->
-  <g fill="url(#gold)" transform="translate(252,58) scale(3.6)">
+  <g fill="url(#gold)" transform="translate(195,14) scale(4.4)">
     <path d="M104 50 L10 28 C18 42 16 54 8 66 C26 60 34 66 40 78 C50 66 58 66 66 76 C76 66 88 64 104 70 Z" />
     <path d="M96 50 L190 28 C182 42 184 54 192 66 C174 60 166 66 160 78 C150 66 142 66 134 76 C124 66 112 64 96 70 Z" />
     <path d="M100 30 L107 35 L122 4 L114 40 L108 52 L100 68 L92 52 L86 40 L78 4 L93 35 Z" />
   </g>
 
-  <rect x="540" y="422" width="120" height="3" rx="1.5" fill="url(#gold)" />
-
-  <text x="600" y="512" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="92"
-        letter-spacing="6" fill="#f6f4ef">VIDEO EDITOR</text>
-  <text x="600" y="566" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="26"
-        letter-spacing="11" fill="url(#gold)">SHASHANK.WORKS</text>
+  <text x="600" y="468" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="74"
+        letter-spacing="7" fill="#f6f4ef">VIDEO EDITOR</text>
+  <text x="600" y="545" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="74"
+        letter-spacing="7" fill="url(#gold)">MOTION DESIGN</text>
+  <text x="600" y="594" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="21"
+        letter-spacing="10" fill="#8d7748">SHASHANK.WORKS</text>
 </svg>
