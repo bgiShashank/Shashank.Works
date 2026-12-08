@@ -84,6 +84,40 @@ const portfolioData = {
         ],
       },
     ],
+    // Hero project shown above the two side-by-side project cards. Kept apart
+    // from `projects` so the existing cards keep their own layout and order.
+    featuredProject: {
+      name: 'Cashflow Genius',
+      tagline: 'See money before it moves',
+      description:
+        'An AI money-management web app built for India. It shows you your money before it moves, with live cash flow, forecasts, and an AI CFO that answers money questions from your real numbers.',
+      image: '/cashflow-genius.webp',
+      link: 'https://cashflow-genius.netlify.app/',
+      repo: 'https://github.com/mkurmi494-droid/cashflow-genius',
+      role: 'Solo built, designed and developed by me (Shashank)',
+      builtFor: 'India, INR, Indian numbering, UPI-first',
+      techStack: [
+        'Next.js 15',
+        'React 19',
+        'TypeScript',
+        'Tailwind CSS 4',
+        'Supabase',
+        'Drizzle ORM',
+        'GPT-4o mini',
+        'PWA',
+      ],
+      highlights: [
+        'Three completely separate money modes — Personal Money, Business Money, and Creator & Freelancer — each with its own records, never mixed.',
+        'AI CFO: a chat assistant that answers money questions only from your recorded figures and shows its sources.',
+        'Future Lens: a 30-day forward cash view, so you can see upcoming shortages before they happen.',
+        'Scam Shield: paste a suspicious UPI or phishing message, or upload a payment screenshot, and get a plain-language scam verdict.',
+        'Invoice Intelligence: GST-ready invoices with GSTR-1 style export.',
+        'Profit Leak Scanner, GST & Tax Intelligence, and What-if Lab scenarios.',
+        'Money Calendar with every due date, Savings Goals, Lend & Borrow tracking, and Business Reports Vault with CSV and Excel export.',
+        'UPI-first entry: Quick Add, voice entry, CSV import, and paste-a-bank-SMS import.',
+        '14 working modules in total, with real data persistence — no fake or demo data.',
+      ],
+    },
   },
   video: {
     title: 'Video Editor & Graphics Designer',
@@ -1157,6 +1191,93 @@ export default function App() {
             <h2 className="section-title" id="projects-title">
               Projects
             </h2>
+          )}
+
+          {/* Featured hero project: one full-width card above the two project
+              cards, which stay in their own grid below. The whole card opens
+              the live app in a new tab; the GitHub link sits inside it. */}
+          {currentPortfolio === 'web' && (
+            <div
+              className="featured-project scroll-fade-in"
+              role="link"
+              tabIndex={0}
+              aria-label={`Open ${portfolioData.web.featuredProject.name} live website in a new tab`}
+              onClick={() =>
+                window.open(portfolioData.web.featuredProject.link, '_blank', 'noopener,noreferrer')
+              }
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  window.open(portfolioData.web.featuredProject.link, '_blank', 'noopener,noreferrer');
+                }
+              }}
+            >
+              <div className="featured-project-head">
+                <span className="featured-badge">★ Featured Project</span>
+              </div>
+
+              <img
+                className="featured-banner"
+                src={portfolioData.web.featuredProject.image}
+                alt={`${portfolioData.web.featuredProject.name} logo`}
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div className="featured-project-grid">
+                <div className="featured-main">
+                  <h3 className="featured-name">{portfolioData.web.featuredProject.name}</h3>
+                  <p className="featured-tagline">{portfolioData.web.featuredProject.tagline}</p>
+                  <p className="featured-desc">{portfolioData.web.featuredProject.description}</p>
+                  <ul className="featured-highlights">
+                    {portfolioData.web.featuredProject.highlights.map((h, hi) => (
+                      <li key={hi}>{h}</li>
+                    ))}
+                  </ul>
+                  <div className="tech-stack featured-stack">
+                    {portfolioData.web.featuredProject.techStack.map((tech) => (
+                      <span key={tech} className="tech-badge">{tech}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <aside className="featured-side">
+                  <div className="featured-fact">
+                    <span className="featured-fact-label">Role</span>
+                    <span className="featured-fact-value">{portfolioData.web.featuredProject.role}</span>
+                  </div>
+                  <div className="featured-fact">
+                    <span className="featured-fact-label">Built for</span>
+                    <span className="featured-fact-value">{portfolioData.web.featuredProject.builtFor}</span>
+                  </div>
+                  <div className="featured-stats">
+                    <div className="featured-stat">
+                      <strong>14</strong>
+                      <span>modules</span>
+                    </div>
+                    <div className="featured-stat">
+                      <strong>3</strong>
+                      <span>money modes</span>
+                    </div>
+                    <div className="featured-stat">
+                      <strong>30</strong>
+                      <span>day future lens</span>
+                    </div>
+                  </div>
+                  <span className="featured-cta">Visit live app →</span>
+                  <a
+                    className="featured-repo"
+                    href={portfolioData.web.featuredProject.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    onKeyDown={(e) => e.stopPropagation()}
+                  >
+                    GitHub repo ↗
+                  </a>
+                </aside>
+              </div>
+            </div>
           )}
           <div
             className={`projects-container${currentPortfolio === 'video' ? ' editor-layout' : ''}`}

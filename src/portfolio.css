@@ -3507,3 +3507,267 @@ html {
         transition: none;
     }
 }
+
+/* ------------------------------------------------------------------
+   Featured project (Cashflow Genius) — one full-width hero card that
+   sits above the two project cards, which keep their own grid below.
+   ------------------------------------------------------------------ */
+.featured-project {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto 34px auto;
+    padding: clamp(22px, 3vw, 38px);
+    border-radius: 26px;
+    overflow: hidden;
+    cursor: pointer;
+    background:
+        radial-gradient(120% 150% at 0% 0%, rgba(201, 162, 39, 0.24) 0%, transparent 56%),
+        radial-gradient(110% 130% at 100% 0%, rgba(56, 132, 255, 0.16) 0%, transparent 62%),
+        linear-gradient(135deg, rgba(22, 22, 28, 0.92) 0%, rgba(8, 8, 11, 0.88) 100%);
+    border: 1px solid rgba(245, 197, 24, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 34px rgba(201, 162, 39, 0.22);
+    backdrop-filter: blur(18px);
+    transition: transform var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease,
+                border-color var(--transition-speed) ease;
+}
+
+.featured-project::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--highlight-blue), var(--accent-blue), transparent);
+    opacity: 0.9;
+}
+
+.featured-project::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(90% 120% at 50% 0%, rgba(245, 197, 24, 0.08) 0%, transparent 70%);
+}
+
+.featured-project:hover,
+.featured-project:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(245, 197, 24, 0.75);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.6),
+                0 0 46px rgba(245, 197, 24, 0.3);
+    outline: none;
+}
+
+.featured-project-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #14140f;
+    background: linear-gradient(135deg, #f5c518 0%, #c9a227 100%);
+    box-shadow: 0 6px 18px rgba(245, 197, 24, 0.35);
+}
+
+.featured-banner {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    /* Full image, never cropped: height follows the file's 16:9 ratio. */
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 0 24px 0;
+    border-radius: 18px;
+    border: 1px solid rgba(245, 197, 24, 0.25);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+.featured-project-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: clamp(22px, 3vw, 46px);
+    align-items: start;
+}
+
+.featured-name {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    line-height: 1.1;
+    color: var(--light-blue);
+    letter-spacing: -0.5px;
+}
+
+.featured-tagline {
+    margin: 8px 0 0 0;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    font-weight: 600;
+    color: var(--highlight-blue);
+    letter-spacing: 0.3px;
+}
+
+.featured-desc {
+    margin: 16px 0 20px 0;
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.featured-highlights {
+    list-style: none;
+    margin: 0 0 20px 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 30px;
+}
+
+.featured-highlights li {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.featured-highlights li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 0.62rem;
+    color: var(--highlight-blue);
+}
+
+.featured-stack {
+    margin-top: 4px;
+}
+
+.featured-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(10, 10, 13, 0.55);
+    border: 1px solid rgba(201, 162, 39, 0.28);
+}
+
+.featured-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.featured-fact-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: rgba(245, 197, 24, 0.85);
+}
+
+.featured-fact-value {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.featured-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(201, 162, 39, 0.22);
+    border-bottom: 1px solid rgba(201, 162, 39, 0.22);
+}
+
+.featured-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+}
+
+.featured-stat strong {
+    font-size: 1.45rem;
+    color: var(--highlight-blue);
+    line-height: 1.1;
+}
+
+.featured-stat span {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.featured-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #14140f;
+    background: linear-gradient(135deg, #f5c518 0%, #c9a227 100%);
+    box-shadow: 0 10px 24px rgba(245, 197, 24, 0.28);
+}
+
+.featured-repo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    color: var(--light-blue);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    transition: all var(--transition-speed) ease;
+}
+
+.featured-repo:hover {
+    color: #fff;
+    background: rgba(201, 162, 39, 0.18);
+    border-color: rgba(245, 197, 24, 0.7);
+}
+
+@media (max-width: 900px) {
+    .featured-project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-highlights {
+        columns: 1;
+    }
+}
