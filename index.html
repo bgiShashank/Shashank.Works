@@ -2,35 +2,72 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Shashank Vishwakarma — Portfolio</title>
-    <meta name="description" content="Portfolio of Shashank Vishwakarma — Web Developer & Video Editor/Graphics Designer" />
+    <!-- Pinch-zoom stays available: maximum-scale was blocking it on phones. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shashank Vishwakarma — Video Editor & Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Shashank Vishwakarma — video editor, motion designer and web developer. Advanced edits, gaming edits, explainers, motion design, ads and web projects."
+    />
+    <meta name="author" content="Shashank Vishwakarma" />
     <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark" />
     <!-- Batman theme: paint the mobile browser chrome with the page's near-black. -->
     <meta name="theme-color" content="#07070a" />
-    <meta property="og:title" content="Shashank Vishwakarma — Portfolio" />
-    <meta property="og:description" content="Portfolio of Shashank Vishwakarma — Web Developer & Video Editor/Graphics Designer" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shashank Vishwakarma — Portfolio" />
-    <meta name="twitter:description" content="Portfolio of Shashank Vishwakarma — Web Developer & Video Editor/Graphics Designer" />
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png" />
-    <!-- Profile picture as favicon (shown in browser tab & search results) -->
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png" />
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png" />
+
+    <!-- Local, sized icons instead of a remote full-resolution portrait. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- The portrait is the largest thing above the fold, so fetch it first. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/media/icons/editor-profile-pic.webp"
+      fetchpriority="high"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- All artwork is served from GitHub raw, so warm that connection early. -->
-    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Isometra&family=Poppins:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:title" content="Shashank Vishwakarma — Video Editor & Web Developer" />
+    <meta
+      property="og:description"
+      content="Video editor, motion designer and web developer. Advanced edits, gaming edits, explainers, motion design, ads and web projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shashank.Works" />
+    <!-- Social scrapers need an absolute, publicly reachable image. -->
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png"
+    />
+    <meta property="og:image:alt" content="Shashank Vishwakarma" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shashank Vishwakarma — Video Editor & Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Video editor, motion designer and web developer. Advanced edits, gaming edits, explainers, motion design, ads and web projects."
+    />
+    <meta
+      name="twitter:image"
+      content="https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main/Images/Editor_Profile_Pic.png"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shashank Vishwakarma",
-        "jobTitle": "Web Developer & Video Editor/Graphics Designer",
-        "knowsAbout": ["Web Development", "Video Editing", "Graphic Design"],
+        "jobTitle": "Video Editor, Graphics Designer & Web Developer",
+        "knowsAbout": ["Video Editing", "Motion Design", "Graphic Design", "Web Development"],
         "sameAs": [
           "https://github.com/bgiShashank",
           "https://www.linkedin.com/in/shashank-vishwakarma-4b3937386/",

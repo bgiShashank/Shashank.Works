@@ -1,6 +1,6 @@
-/* Isometra (single weight, 400) is the signature name's font; Poppins still
-   backs the display type. Alphabetical order is required by the css2 API. */
-@import url('https://fonts.googleapis.com/css2?family=Isometra&family=Poppins:wght@700;800&display=swap');
+/* Web fonts are linked from index.html instead of @imported here: an @import
+   inside the stylesheet cannot start until the CSS has downloaded, which put
+   the signature fonts a whole round trip behind first paint. */
 
 * {
     margin: 0;
@@ -488,6 +488,24 @@ input:checked + .slider:before {
 
 .hero-action-btn {
     padding-inline: 26px;
+    /* Buttons need the page's type and a pointer; anchors get these for free. */
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* The one primary action on the hero: gold fill, dark text. */
+.hero-action-btn--primary {
+    background: linear-gradient(135deg, #ffd94a 0%, #f5c518 55%, #c99a12 100%);
+    border-color: transparent;
+    color: #07070a;
+    box-shadow: 0 10px 30px rgba(245, 197, 24, 0.28);
+}
+
+.hero-action-btn--primary:hover {
+    background: linear-gradient(135deg, #ffe27a 0%, #ffd94a 55%, #e0ac16 100%);
+    border-color: transparent;
+    color: #07070a;
 }
 
 .hero-description {
@@ -3906,4 +3924,50 @@ html {
         font-size: 0.8rem;
         padding: 9px 8px;
     }
+}
+
+/* ------------------------------------------------------------------
+   Accessibility & polish
+   ------------------------------------------------------------------ */
+
+/* Anyone who has asked the OS for less motion gets the finished state
+   instantly: no fades, no floating backdrop, no smooth-scroll throws. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .scroll-fade-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    .img-fade {
+        opacity: 1;
+    }
+}
+
+/* A soft plate behind every gallery image, so a slow decode shows the card's
+   shape instead of a black hole. */
+.work-image,
+.project-image,
+.featured-banner {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+}
+
+/* Visible keyboard focus on the interactive cards and buttons that were
+   relying on a hover-only treatment. */
+.dock-item:focus-visible,
+.contact-btn:focus-visible,
+.dock-menu-item:focus-visible,
+.autoplay-toggle:focus-visible,
+.video-play-btn:focus-visible,
+.featured-repo:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
 }

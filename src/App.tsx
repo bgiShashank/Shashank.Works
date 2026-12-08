@@ -1,12 +1,15 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import './portfolio.css';
 import CustomCursor from './CustomCursor';
 import Backdrop from './Backdrop';
 import ClickBubbles from './ClickBubbles';
-import AskMe from './AskMe';
-import AskInbox from './AskInbox';
 
-const GITHUB_RAW = 'https://raw.githubusercontent.com/bgiShashank/Shashank.Works/main';
+// The private inbox is a large, rarely used feature (it pulls in an MQTT
+// client), so both halves load in their own chunk instead of the first paint.
+const AskMe = lazy(() => import('./AskMe'));
+const AskInbox = lazy(() => import('./AskInbox'));
+
+// Artwork lives in `public/media`, already resized and encoded as WebP.
 
 // Primary navigation. Kept in one place so the links, their display labels and
 // the active-section tracker all stay in sync.
@@ -63,7 +66,7 @@ const portfolioData = {
     projects: [
       {
         name: 'Moodify',
-        image: `${GITHUB_RAW}/Tech_Projects/Moodify_Logo.png`,
+        image: '/media/projects/moodify-logo.webp',
         link: 'https://moodify-eight-red.vercel.app/',
         description: 'Mood-Based Music & Wallpaper Recommendation Web App',
         techStack: ['HTML', 'CSS', 'JavaScript', 'JioSaavn API'],
@@ -77,7 +80,7 @@ const portfolioData = {
       },
       {
         name: 'India Hunters',
-        image: `${GITHUB_RAW}/Tech_Projects/India_Hunters.png`,
+        image: '/media/projects/india-hunters.webp',
         link: 'https://india-hunters.vercel.app/',
         description: 'BGMI Tournament Registration & Management Platform',
         techStack: ['HTML', 'CSS', 'JavaScript'],
@@ -140,51 +143,51 @@ const portfolioData = {
     ],
     work: {
       logos: [
-        `${GITHUB_RAW}/Editor_Work/Logos/image (1).jpg`,
-        `${GITHUB_RAW}/Editor_Work/Logos/image (2).jpg`,
-        `${GITHUB_RAW}/Editor_Work/Logos/IMG_20251016_014938.png`,
-        `${GITHUB_RAW}/Editor_Work/Logos/Picsart_25-11-04_16-13-13-587.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Logos/SkyClub_Logo_.png`,
-        `${GITHUB_RAW}/Editor_Work/Logos/V7ZlUi4aHTyns4Do.png`,
+        '/media/logos/image-1.webp',
+        '/media/logos/image-2.webp',
+        '/media/logos/img-20251016-014938.webp',
+        '/media/logos/picsart-25-11-04-16-13-13-587.webp',
+        '/media/logos/skyclub-logo.webp',
+        '/media/logos/v7zlui4ahtyns4do.webp',
       ],
       banners: [
-        `${GITHUB_RAW}/Editor_Work/Banners/Freelance 2.png`,
-        `${GITHUB_RAW}/Editor_Work/Banners/Freelance.png`,
-        `${GITHUB_RAW}/Editor_Work/Banners/IMG_20251104_131418.png`,
-        `${GITHUB_RAW}/Editor_Work/Banners/Picsart_25-11-03_13-30-55-420.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Banners/Royal_Fortune_Casino_Banner.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Banners/TopGaming_Banner.jpg`,
+        '/media/banners/freelance-2.webp',
+        '/media/banners/freelance.webp',
+        '/media/banners/img-20251104-131418.webp',
+        '/media/banners/picsart-25-11-03-13-30-55-420.webp',
+        '/media/banners/royal-fortune-casino-banner.webp',
+        '/media/banners/topgaming-banner.webp',
       ],
       thumbnails: [
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Marry_Christmas_Wizzer_Thmbnl.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-02-17_14-27-52-884.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0001.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0002.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0003.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0004.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0005.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0006.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0007.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0008.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0010.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0011.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0014.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0015.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/DOC-20251128-WA0017.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/IMG_20251018_202111.png`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/IMG_20251129_200049.png`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_24-10-15_11-17-31-129.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_24-10-21_18-13-12-181.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_24-11-15_09-18-32-125.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_24-11-16_18-29-37-429.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-07-13_15-00-06-268.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-07-13_15-31-00-535.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-09-12_18-24-17-781.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-09-19_21-37-27-139.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-10-11_21-11-38-457.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-11-11_15-14-06-462.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/Picsart_25-11-11_15-49-07-211.jpg`,
-        `${GITHUB_RAW}/Editor_Work/Thumbnails/SAVE_20241203_134210.jpg`,
+        '/media/thumbnails/marry-christmas-wizzer-thmbnl.webp',
+        '/media/thumbnails/picsart-25-02-17-14-27-52-884.webp',
+        '/media/thumbnails/doc-20251128-wa0001.webp',
+        '/media/thumbnails/doc-20251128-wa0002.webp',
+        '/media/thumbnails/doc-20251128-wa0003.webp',
+        '/media/thumbnails/doc-20251128-wa0004.webp',
+        '/media/thumbnails/doc-20251128-wa0005.webp',
+        '/media/thumbnails/doc-20251128-wa0006.webp',
+        '/media/thumbnails/doc-20251128-wa0007.webp',
+        '/media/thumbnails/doc-20251128-wa0008.webp',
+        '/media/thumbnails/doc-20251128-wa0010.webp',
+        '/media/thumbnails/doc-20251128-wa0011.webp',
+        '/media/thumbnails/doc-20251128-wa0014.webp',
+        '/media/thumbnails/doc-20251128-wa0015.webp',
+        '/media/thumbnails/doc-20251128-wa0017.webp',
+        '/media/thumbnails/img-20251018-202111.webp',
+        '/media/thumbnails/img-20251129-200049.webp',
+        '/media/thumbnails/picsart-24-10-15-11-17-31-129.webp',
+        '/media/thumbnails/picsart-24-10-21-18-13-12-181.webp',
+        '/media/thumbnails/picsart-24-11-15-09-18-32-125.webp',
+        '/media/thumbnails/picsart-24-11-16-18-29-37-429.webp',
+        '/media/thumbnails/picsart-25-07-13-15-00-06-268.webp',
+        '/media/thumbnails/picsart-25-07-13-15-31-00-535.webp',
+        '/media/thumbnails/picsart-25-09-12-18-24-17-781.webp',
+        '/media/thumbnails/picsart-25-09-19-21-37-27-139.webp',
+        '/media/thumbnails/picsart-25-10-11-21-11-38-457.webp',
+        '/media/thumbnails/picsart-25-11-11-15-14-06-462.webp',
+        '/media/thumbnails/picsart-25-11-11-15-49-07-211.webp',
+        '/media/thumbnails/save-20241203-134210.webp',
       ],
       // YouTube video categories
       // isShort: true  → 9:16 vertical player (YouTube Shorts)
@@ -276,18 +279,18 @@ const softwareItems = [
   { key: 'pr', name: 'Adobe Premiere Pro', label: 'Pr' },
   { key: 'ae', name: 'Adobe After Effects', label: 'Ae' },
   { key: 'ps', name: 'Adobe Photoshop', label: 'Ps' },
-  { key: 'capcut', name: 'CapCut', icon: `${GITHUB_RAW}/Images/CapCut_Logo.png` },
-  { key: 'picsart', name: 'Picsart', icon: `${GITHUB_RAW}/Images/PicsArt_Logo.png` },
+  { key: 'capcut', name: 'CapCut', icon: '/media/icons/capcut-logo.webp' },
+  { key: 'picsart', name: 'Picsart', icon: '/media/icons/picsart-logo.webp' },
   // AI tooling (sparkle mark — deliberately not an "Ai" tile, which would read
   // as Adobe Illustrator, a tool I do not use).
   { key: 'ai', name: 'AI Tools', label: '✨', note: 'I use AI too' },
 ];
 
 const iconMap: Record<string, string> = {
-  'Email Me': `${GITHUB_RAW}/Images/email.svg`,
-  LinkedIn: `${GITHUB_RAW}/Images/linkedin.svg`,
-  GitHub: `${GITHUB_RAW}/Images/Github_logo.png`,
-  Instagram: `${GITHUB_RAW}/Images/Instagram_logo.png`,
+  'Email Me': '/media/icons/email.svg',
+  LinkedIn: '/media/icons/linkedin.svg',
+  GitHub: '/media/icons/github-logo.webp',
+  Instagram: '/media/icons/instagram-logo.webp',
 };
 
 // ---------- FadeInImage ----------
@@ -442,8 +445,9 @@ function VideoCard({
   const [manualPlay, setManualPlay] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // YouTube thumbnails: mqdefault (320×180) works for both regular and Shorts
-  const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+  // 16:9 cards get the sharper hqdefault (480×360); Shorts keep mqdefault,
+  // which is not letterboxed for vertical video.
+  const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/${isShort ? 'mqdefault' : 'hqdefault'}.jpg`;
   // autoplay=1 + mute=1: required by browsers; rel=0: no related videos after
   // playback. A click-to-play embed drops mute so the visitor hears the audio.
   const embedUrl = manualPlay
@@ -752,6 +756,23 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('#home');
   const [navProgress, setNavProgress] = useState(0);
 
+  // The "Ask me" chat (and the MQTT client behind it) is deferred until the
+  // browser is idle, so its ~360 kB never competes with the hero image and the
+  // first paint. It still appears on its own a moment after the page settles.
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(() => setChatReady(true), { timeout: 2500 });
+      return () => idleWindow.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setChatReady(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Sliding highlight for the profile switch. Position/size are measured from
   // the active button so the highlight glides between the two options instead
   // of jumping instantly.
@@ -1001,7 +1022,12 @@ export default function App() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  if (routeHash === '#/inbox') return <AskInbox />;
+  if (routeHash === '#/inbox')
+    return (
+      <Suspense fallback={null}>
+        <AskInbox />
+      </Suspense>
+    );
 
   // Build contact links. LinkedIn belongs to the Web Developer profile only —
   // the Editor profile drops it. Fiverr and Freelancer were removed from both.
@@ -1133,14 +1159,14 @@ export default function App() {
             <BatEmblem className="hero-bat" />
             <div className="profile-image-wrapper">
               <img
-                src={`${GITHUB_RAW}/Images/Tech_Profile_Pic.png`}
+                src={'/media/icons/tech-profile-pic.webp'}
                 alt="Web Developer Profile"
                 className={`profile-image${isWeb ? ' active' : ''}`}
                 id="profile-web"
                 decoding="async"
               />
               <img
-                src={`${GITHUB_RAW}/Images/Editor_Profile_Pic.png`}
+                src={'/media/icons/editor-profile-pic.webp'}
                 alt="Editor Profile"
                 className={`profile-image${!isWeb ? ' active' : ''}`}
                 id="profile-video"
@@ -1197,21 +1223,37 @@ export default function App() {
             <p className="hero-subtitle" id="hero-subtitle">
               {data.subtitle}
             </p>
-            {/* The Editor profile has no hero buttons any more: its Resume
-                sits next to the experience badge in About, and the old
-                Portfolio (Drive) button is gone. */}
-            {currentPortfolio === 'web' && (
-              <div className="hero-actions" id="hero-actions">
+            {/* One clear next step above the fold. The Editor side offers the
+                two things a client wants first (see the work, get in touch);
+                the Web Developer side keeps its Resume button. */}
+            <div className="hero-actions" id="hero-actions">
+              {currentPortfolio === 'web' ? (
                 <a
-                  href={`${GITHUB_RAW}/Shashank_Resume.pdf`}
+                  href={'/Shashank_Resume.pdf'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-btn hero-action-btn"
                 >
                   Resume
                 </a>
-              </div>
-            )}
+              ) : (
+                <>
+                  <a
+                    href={`mailto:${portfolioData.video.contact.email}?subject=${encodeURIComponent('Project enquiry')}`}
+                    className="contact-btn hero-action-btn hero-action-btn--primary"
+                  >
+                    Hire me
+                  </a>
+                  <button
+                    type="button"
+                    className="contact-btn hero-action-btn"
+                    onClick={scrollToVideos}
+                  >
+                    Watch my edits
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </section>
 
@@ -1238,7 +1280,7 @@ export default function App() {
                   </span>
                 </div>
                 <a
-                  href={`${GITHUB_RAW}/Editor_Shashank_Resume.pdf`}
+                  href={'/Editor_Shashank_Resume.pdf'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-btn about-resume-btn"
@@ -1541,7 +1583,9 @@ export default function App() {
 
           {/* Private two-way inbox: visitors ask, Shashank replies from
               #/inbox, and only his device holds the key that reads them. */}
-          <AskMe />
+          <Suspense fallback={null}>
+            {chatReady && <AskMe />}
+          </Suspense>
         </section>
 
         {/* Footer */}

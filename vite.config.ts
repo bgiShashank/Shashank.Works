@@ -10,6 +10,6 @@ export default defineConfig({
     // A leading dot matches the domain and every subdomain, so the preview
     // keeps working when the workspace id or port changes. IPv4, localhost and
     // *.localhost are allowed by Vite already.
-    allowedHosts: ['.e2b.app'],
+    allowedHosts: ['.e2b.app', '.agent37.app', '.freebuff.site'],
   },
 });
